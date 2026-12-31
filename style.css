@@ -9,6 +9,7 @@
     Box-sizing: border-box;
     margin: 0;
     padding: 0;
+    z-index: 10;
 
 }
 body{
@@ -203,74 +204,47 @@ input:focus, select:focus{
     box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
 }
 
-#chooseLang{
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    text-align: right !important;
-    font-size: small;
-    width: 100%;
-    z-index: 10;
-    color: #fcbf49;
-    pointer-events: none;
+#chooseLang {
+    position: fixed !important;   /* Stays pinned to the top-right corner */
+    top: 20px !important;
+    right: 20px !important;
+    left: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 1000 !important;
 }
 
-#chooseLang a{
-    font-size: small;
-    color: #fcbf49;
-    font-family: inherit;
-    text-decoration: none;
-    margin: 3px 0;
-    padding: 4px 8px;
-    border-radius: 8px;
-    transition: 0.25s ease;
-    display: inline-flex;
-    pointer-events: auto;
-
+#chooseLang a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 2.2rem !important;
+    height: 1.5rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25) !important;
 }
 
-chooseLang a:hover{
-    background: rgba(255, 215, 255, 0.15);
+#chooseLang a img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
 }
 
 
-/* --- MOBILE FIXES ONLY --- */
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-        padding-top: 110px; /* Extra room so the log and languages don't overlap your title */
-    }
-    
-    #upperSection, #nameConfirmSystem, #controls, .names {
-        width: 100%;
-        max-width: 100%;
-        padding: 15px;
-        margin: 10px 0;
-    }
-    
-    /* Make buttons and inputs span the full width of their container for easy tapping */
-    input, select, button {
-        width: 100%;
-        max-width: none;
-        margin: 6px 0;
-    }
-    
-    /* Centers the language selector and lets it wrap to a new line if needed */
-    #chooseLang {
-        position: absolute;
-        top: 10px;
-        left: 0;
-        right: 0;
-        text-align: center !important;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
     /* Tucks the log strictly on the right side */
     #log, #dodo {
         display: none !important;
-    }}
+    }
 
     .names {
         font-size: 16px;
@@ -293,6 +267,10 @@ chooseLang a:hover{
         text-align: end !important;
     }
 
+
+    #chooseLang{
+        flex-direction: row !important;
+    }
 
    
     
